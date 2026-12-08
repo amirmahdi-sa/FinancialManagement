@@ -20,7 +20,7 @@ def CREATE_TABLE_USERS():
     cur = conn.cursor()
 
     cur.execute("""
-        CREATE TABLE Users (
+        CREATE TABLE IF NOT EXISTS Users(
             `id`            INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
             `name`          VARCHAR(100) NOT NULL,
             `username`      VARCHAR(100) NOT NULL UNIQUE,
@@ -40,7 +40,7 @@ def CREATE_TABLE_CATEGORIES():
     cur = conn.cursor()
 
     cur.execute("""
-        CREATE TABLE Categories (
+       CREATE TABLE IF NOT EXISTS Categories(
             `id`                INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
             `name`              VARCHAR(100) NOT NULL,
             `user_id`           INT UNSIGNED NOT NULL,
@@ -59,7 +59,7 @@ def CREATE_TABLE_TRANSACTIONS():
     cur = conn.cursor()
 
     cur.execute("""
-        CREATE TABLE Transactions (
+       CREATE TABLE IF NOT EXISTS Transactions (
             `id`                INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
             `user_id`           INT UNSIGNED NOT NULL,
             `category_id`       INT UNSIGNED  NULL,
@@ -83,7 +83,7 @@ def CREATE_TABLE_BUDGETS():
     cur = conn.cursor()
 
     cur.execute("""
-        CREATE TABLE Budgets (
+        CREATE TABLE IF NOT EXISTS Budgets (
             `id`                INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
             `user_id`           INT UNSIGNED NOT NULL,
             `category_id`       INT UNSIGNED NOT NULL,
