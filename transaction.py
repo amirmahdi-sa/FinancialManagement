@@ -50,7 +50,7 @@ def register_handlers(bot, user_step, transaction_edit_message_id, GET_USER, GET
             )
         elif data == 'Recording_an_expense':
             transaction_data[cid] = {}
-            bot.answer_callback_query(call_id, TEXTS['request_registered_dot'])
+            bot.answer_callback_query(call_id, TEXTS['request_registered'])
             bot.send_message(
                 cid,
                 TEXTS['transaction_expense_prompt']
@@ -59,7 +59,7 @@ def register_handlers(bot, user_step, transaction_edit_message_id, GET_USER, GET
 
         elif data == 'cording_Income':
             transaction_data_income[cid] = {}
-            bot.answer_callback_query(call_id, TEXTS['request_registered_dot'])
+            bot.answer_callback_query(call_id, TEXTS['request_registered'])
             bot.send_message(
                 cid,
                 TEXTS['transaction_income_prompt']
@@ -67,7 +67,7 @@ def register_handlers(bot, user_step, transaction_edit_message_id, GET_USER, GET
             user_step[cid] = 'transaction_name_income'
 
         elif data == 'transaction_list':
-            bot.answer_callback_query(call_id, TEXTS['request_registered_dot'])
+            bot.answer_callback_query(call_id, TEXTS['request_registered'])
             Transactions = DQL.SELECT_TRANSACTIONS(user_id)
 
             if len(Transactions) == 0:
@@ -186,7 +186,7 @@ def register_handlers(bot, user_step, transaction_edit_message_id, GET_USER, GET
             markup.add(
                 InlineKeyboardButton(TEXTS['transaction_add'],
                                      callback_data='transaction_add'),
-                InlineKeyboardButton(TEXTS['transaction_list_button'],
+                InlineKeyboardButton(TEXTS['transaction_list'],
                                      callback_data='transaction_list')
             )
 

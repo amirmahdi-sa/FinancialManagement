@@ -57,11 +57,11 @@ TEXTS = {
 
     'report_overall_title': '📊 گزارش کلی وضعیت مالی شما',
 
-    'report_total_income': '🟢 مجموع درآمدها: {income:,} تومان',
-    'report_total_expense': '🔴 مجموع هزینه‌ها: {expense:,} تومان',
-    'report_net_income': '💰 خالص درآمد: {net_income:,} تومان',
+    'report_total_income': '🟢 مجموع درآمدها: {income} تومان',
+    'report_total_expense': '🔴 مجموع هزینه‌ها: {expense} تومان',
+    'report_net_income': '💰 خالص درآمد: {net_income} تومان',
 
-    'report_category_amount': '📁 {name}: {amount:,} تومان\n',
+    'report_category_amount': '📁 {name}: {amount} تومان\n',
 
     # ماه‌های سال
     'month_farvardin': 'فروردین',
@@ -106,13 +106,13 @@ TEXTS = {
     'budget_month_report_title': '📊 گزارش بودجه ماه {month}\n\n',
 
     'budget_report_category': '📁 دسته‌بندی: {category}\n',
-    'budget_report_amount': '💰 بودجه: {amount:,}\n',
-    'budget_report_spent': '💸 هزینه‌شده: {spent:,}\n',
-    'budget_report_remaining': '💵 باقی‌مانده: {remaining:,}\n',
+    'budget_report_amount': '💰 بودجه: {amount}\n',
+    'budget_report_spent': '💸 هزینه‌شده: {spent}\n',
+    'budget_report_remaining': '💵 باقی‌مانده: {remaining}\n',
     'budget_report_percent': '📊 درصد باقی‌مانده: {percent:.1f}%\n\n',
 
     'budget_report_warning': '⚠️ هشدار! از بودجه تعیین‌شده عبور کرده‌اید.\n',
-    'budget_report_extra_expense': 'مبلغ اضافه‌هزینه: {amount:,} تومان\n\n',
+    'budget_report_extra_expense': 'مبلغ اضافه‌هزینه: {amount} تومان\n\n',
 
     'budget_amount_category_prompt': 'لطفاً مبلغ بودجه برای {category} رو به تومان وارد کن.',
     'budget_month_prompt': 'بودجه برای کدام ماه باشه؟',

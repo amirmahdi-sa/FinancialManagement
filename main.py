@@ -77,7 +77,7 @@ def send_welcome(message):
 
 
 @bot.message_handler(func=lambda message: message.text == TEXTS['menu_transactions'])
-def transaction(message):
+def transactions_menu(message):
     cid = message.chat.id
     markup = InlineKeyboardMarkup()
     markup.add(InlineKeyboardButton(TEXTS['transaction_add'], callback_data='transaction_add'),
