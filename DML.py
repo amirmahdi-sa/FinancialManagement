@@ -153,7 +153,7 @@ def UPDATE_BUDGETS(budget_id, user_id, amount):
     cur = conn.cursor()
 
     cur.execute("""
-        UPDATE BUDGETS
+        UPDATE Budgets
         SET amount = %s
         WHERE id = %s AND user_id = %s
     """, (amount, budget_id, user_id))
@@ -169,7 +169,7 @@ def DELETE_BUDGETS(budget_id, user_id):
     cur = conn.cursor()
 
     cur.execute("""
-        DELETE FROM BUDGETS
+        DELETE FROM Budgets
         WHERE id = %s AND user_id = %s
     """, (budget_id, user_id))
 
