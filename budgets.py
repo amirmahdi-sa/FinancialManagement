@@ -7,6 +7,8 @@ from text import TEXTS
 budget_data_add = {}
 budget_edit_data = {}
 budgets_edit_message_id = {}
+budget_edit_message_id = {}
+budget_delete_message_id = {}
 
 
 def CONVERT_NUMBER(number):
@@ -127,8 +129,9 @@ def budgets_handlers(bot, user_step, GET_USER, GET_CATEGORIES):
                         amount=amount,
                         category=cat_name
                     ), callback_data=f'budget_edit_{budgets_id}'))
-            bot.send_message(
+            message = bot.send_message(
                 cid, TEXTS['budget_edit_prompt'], reply_markup=markup)
+            budget_edit_message_id[cid] = message.message_id
 
         elif data == 'budget_delete':
             bot.answer_callback_query(call_id, TEXTS['request_registered'])
@@ -154,8 +157,9 @@ def budgets_handlers(bot, user_step, GET_USER, GET_CATEGORIES):
                         amount=amount,
                         category=cat_name
                     ), callback_data=f'budget_delete_{budgets_id}'))
-            bot.send_message(
+            message = bot.send_message(
                 cid, TEXTS['budget_delete_prompt'], reply_markup=markup)
+            budget_delete_message_id[cid] = message.message_id
 
     @bot.callback_query_handler(func=lambda call: call.data.startswith('budget_delete_'))
     def budget_date_handler(call):
@@ -176,6 +180,12 @@ def budgets_handlers(bot, user_step, GET_USER, GET_CATEGORIES):
                 DML.DELETE_BUDGETS(budget_id, user_id)
                 bot.send_message(cid, TEXTS['budget_deleted'])
                 logging.info("Budget deleted")
+                bot.edit_message_reply_markup(
+                    cid,
+                    budget_delete_message_id[cid],
+                    reply_markup=None
+                )
+                budget_delete_message_id.pop(cid, None)
                 break
 
     @bot.callback_query_handler(func=lambda call: call.data.startswith('budget_edit_'))
@@ -194,6 +204,13 @@ def budgets_handlers(bot, user_step, GET_USER, GET_CATEGORIES):
             if data == back_data:
                 budget_edit_data[cid] = list_data[-1]
                 bot.answer_callback_query(call_id, TEXTS['request_registered'])
+                bot.edit_message_reply_markup(
+                    cid,
+                    budget_edit_message_id[cid],
+                    reply_markup=None
+                )
+
+                budget_edit_message_id.pop(cid, None)
                 bot.send_message(
                     cid, TEXTS['budget_edit_amount_prompt'])
                 user_step[cid] = 'budget_amount_edit'
@@ -217,7 +234,6 @@ def budgets_handlers(bot, user_step, GET_USER, GET_CATEGORIES):
             logging.info("Budget updated")
             user_step.pop(cid, None)
             budget_edit_data.pop(cid, None)
-
         else:
             bot.send_message(cid, TEXTS['budget_invalid_number'])
             return
