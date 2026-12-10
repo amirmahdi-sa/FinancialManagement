@@ -7,6 +7,7 @@ category_edit_id = {}
 cat_edit_status = {}
 cat_delete_status = {}
 category_delete_message_id = {}
+category_edit_message_id = {}
 
 
 def GET_USER(username):
@@ -19,7 +20,7 @@ def GET_CATEGORIES(user_id):
     return category
 
 
-def category(bot, user_step, category_edit_message_id):
+def category(bot, user_step):
     @bot.callback_query_handler(func=lambda call: call.data.startswith('category_'))
     def category_handler(call):
         call_id = call.id

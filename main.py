@@ -14,9 +14,7 @@ logging.basicConfig(level=logging.INFO)
 bot = telebot.TeleBot(API_TOKEN)
 
 user_step = dict()
-category_edit_id = {}
 transaction_edit_message_id = {}
-category_edit_message_id = {}
 
 
 def listener(messages):
@@ -98,9 +96,7 @@ def categories(message):
                InlineKeyboardButton(TEXTS['category_list'], callback_data='category_list'))
     markup.add(InlineKeyboardButton(TEXTS['category_edit'], callback_data='category_edit'),
                InlineKeyboardButton(TEXTS['category_delete'], callback_data='category_delete'))
-    sent_msg_editt = bot.send_message(
-        cid, TEXTS['categories_title'], reply_markup=markup)
-    category_edit_message_id[cid] = sent_msg_editt.message_id
+    bot.send_message(cid, TEXTS['categories_title'], reply_markup=markup)
 
 
 @bot.message_handler(func=lambda message: message.text == TEXTS['menu_budgets'])
@@ -139,7 +135,7 @@ def help(message):
     bot.send_message(cid, text)
 
 
-category.category(bot, user_step, category_edit_message_id)
+category.category(bot, user_step)
 
 transaction.register_handlers(
     bot,

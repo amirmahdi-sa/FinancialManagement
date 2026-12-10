@@ -95,8 +95,7 @@ def register_handlers(bot, user_step, transaction_edit_message_id, GET_USER, GET
 
                     date = transaction_date.split('-')
 
-                    transaction_date = date[0] + \
-                        '/' + date[1] + '/' + date[2]
+                    transaction_date = date[0] + '/' + date[1] + '/' + date[2]
 
                     if category_id is not None:
                         category_name = TEXTS['budget_unknown_category']
@@ -126,7 +125,7 @@ def register_handlers(bot, user_step, transaction_edit_message_id, GET_USER, GET
 
                                     """
                     count += 1
-                    if (int(count) - 1) % 5 == 0:
+                    if (count - 1) % 5 == 0:
                         bot.send_message(cid, text)
                         text = ''
 
@@ -147,13 +146,15 @@ def register_handlers(bot, user_step, transaction_edit_message_id, GET_USER, GET
                 bot.send_message(cid, TEXTS['transaction_no_delete'])
                 return
 
-            for count, i in enumerate(Transactions, start=1):
+            count = 1
+            for i in Transactions:
                 text += (
                     TEXTS['transaction_number_label'].format(number=count) +
                     TEXTS['transaction_amount_label'].format(amount=i[3]) +
                     TEXTS['transaction_description_label'].format(
                         description=i[5])
                 )
+                count += 1
             user_step[cid] = 'transaction_delete'
             bot.send_message(
                 cid,
@@ -168,13 +169,15 @@ def register_handlers(bot, user_step, transaction_edit_message_id, GET_USER, GET
                 bot.send_message(cid, TEXTS['transaction_no_edit'])
                 return
 
-            for count, i in enumerate(Transactions, start=1):
+            count = 1
+            for i in Transactions:
                 text += (
                     TEXTS['transaction_number_label'].format(number=count) +
                     TEXTS['transaction_amount_label'].format(amount=i[3]) +
                     TEXTS['transaction_description_label'].format(
                         description=i[5])
                 )
+                count += 1
             user_step[cid] = 'transaction_edit'
             bot.send_message(
                 cid,
@@ -232,10 +235,6 @@ def register_handlers(bot, user_step, transaction_edit_message_id, GET_USER, GET
         if new_amount.isdigit() and int(new_amount) > 0:
             Transactions = DQL.SELECT_TRANSACTIONS(user_id)
             number = transaction_data_edit[cid]['number']
-            if int(number) < 1 or int(number) > len(Transactions):
-                bot.send_message(cid, TEXTS['transaction_invalid_input_space'])
-                return
-
             transaction_id = Transactions[int(number) - 1][0]
 
             DML.UPDATE_TRANSACTION(transaction_id, user_id, new_amount)

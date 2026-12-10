@@ -17,23 +17,6 @@ def INSERT_USER(name, username):
     conn.close()
     logging.info("User inserted")
 
-
-def UPDATE_USER(user_id, name, username):
-    conn = mysql.connector.connect(**db_config)
-    cur = conn.cursor()
-
-    cur.execute("""
-        UPDATE Users
-        SET name = %s, username = %s
-        WHERE id = %s
-    """, (name, username, user_id))
-
-    conn.commit()
-    cur.close()
-    conn.close()
-    logging.info("User updated")
-
-
 def INSERT_CATEGORY(name, user_id):
     conn = mysql.connector.connect(**db_config)
     cur = conn.cursor()

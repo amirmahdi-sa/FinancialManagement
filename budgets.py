@@ -381,7 +381,7 @@ def budgets_handlers(bot, user_step, GET_USER, GET_CATEGORIES):
         budget_found = False
 
         for i in budgets:
-            if i[2] == cat_id:
+            if i[2] == cat_id and i[4] == month and i[5] == year:
                 DML.UPDATE_BUDGETS(i[0], user_id, amount)
                 budget_found = True
                 break
