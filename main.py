@@ -10,6 +10,18 @@ import transaction
 import budgets
 import report
 import logging
+import os
+os.makedirs('logs', exist_ok=True)
+
+
+logging.basicConfig(
+    filename=os.path.join('logs', 'filmate.log'),
+    level=logging.INFO,
+    format='%(asctime)s - %(levelname)s - %(message)s',
+    datefmt='%Y-%m-%d %H:%M:%S',
+    encoding='utf-8'
+)
+
 logging.basicConfig(level=logging.INFO)
 bot = telebot.TeleBot(API_TOKEN)
 
